@@ -183,7 +183,6 @@ export default function App() {
         <div className="container">
           <div className="section-head reveal">
             <div>
-              <span className="section-code">01 // WHAT WE BUILD FOR YOU</span>
               <h2>Domains We Provide</h2>
               <p className="section-desc">
                 Explore every domain we deliver across web, mobile, business systems, AI, and academic project
@@ -228,7 +227,6 @@ export default function App() {
         <div className="container">
           <div className="section-head reveal">
             <div>
-              <span className="section-code">02 // PROJECTS WE WILL BUILD</span>
               <h2>Projects We Will Build</h2>
               <p className="section-desc">
                 Scroll horizontally to browse our upcoming project blueprints. Demo slots stay empty until each build
