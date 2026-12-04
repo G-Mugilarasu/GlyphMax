@@ -1,23 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   ClipboardList,
+  Clock3,
   Code2,
-  FolderKanban,
+  Compass,
   Layers,
   Menu,
   Moon,
+  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
 import { DOMAINS_AND_STACKS, PLANNED_PROJECTS, SITE_CONFIG } from './config/siteConfig';
 
 const DELIVERY_STEPS = [
-  { num: '01', title: 'Discuss', detail: 'Align on goals, scope & timeline' },
-  { num: '02', title: 'Blueprint', detail: 'Clear fixed quote & architecture' },
-  { num: '03', title: 'Build', detail: 'Clean code & regular demo updates' },
-  { num: '04', title: 'Support', detail: 'Launch guidance & post-delivery care' },
+  { num: '01', title: 'We Listen First', detail: 'Tell us your idea, business goal, or deadline in plain words.' },
+  { num: '02', title: 'Clear Roadmap', detail: 'You get an honest timeline and fixed pricing with zero guesswork.' },
+  { num: '03', title: 'Build in the Open', detail: 'See regular working previews as we shape and test your product.' },
+  { num: '04', title: 'Launch & Care', detail: 'Smooth handover, clear walkthroughs, and ongoing support.' },
 ];
 
 export default function App() {
@@ -29,6 +32,7 @@ export default function App() {
     }
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -38,6 +42,19 @@ export default function App() {
       // ignore storage errors
     }
   }, [theme]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      if (total > 0) {
+        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / total) * 100)));
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const targets = document.querySelectorAll('.reveal');
@@ -67,8 +84,9 @@ export default function App() {
 
   return (
     <div>
-      {/* Top Navigation */}
+      {/* Top Navigation with Live Scroll Progress Bar */}
       <header className="topbar">
+        <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
         <div className="container topbar-inner">
           <a href="#home" className="brand">
             <div className="brand-mark">G</div>
@@ -80,8 +98,8 @@ export default function App() {
 
           <nav className="nav-links" aria-label="Primary Navigation">
             <a href="#home" className="nav-link">Home</a>
-            <a href="#domains" className="nav-link">Domains</a>
-            <a href="#projects" className="nav-link">Projects We Build</a>
+            <a href="#domains" className="nav-link">What We Build</a>
+            <a href="#projects" className="nav-link">Projects</a>
           </nav>
 
           <div className="topbar-actions">
@@ -109,37 +127,38 @@ export default function App() {
         {mobileMenuOpen && (
           <nav className="mobile-drawer" aria-label="Mobile Navigation">
             <a href="#home" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Home</a>
-            <a href="#domains" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Domains</a>
-            <a href="#projects" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Projects We Build</a>
+            <a href="#domains" className="nav-link" onClick={() => setMobileMenuOpen(false)}>What We Build</a>
+            <a href="#projects" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Projects</a>
           </nav>
         )}
       </header>
 
-      {/* Section 1: Full-Screen Home Page */}
+      {/* Section 1: Home Page */}
       <section id="home" className="hero full-screen-section">
+        <div className="hero-ambient-orb hero-orb-one" aria-hidden="true" />
+        <div className="hero-ambient-orb hero-orb-two" aria-hidden="true" />
+
         <div className="container hero-grid">
           <div className="hero-animate-in">
             <div className="eyebrow">
-              <Code2 size={13} /> {SITE_CONFIG.studioName} // {SITE_CONFIG.tagline}
+              <Sparkles size={13} /> {SITE_CONFIG.studioName} &middot; Built for Real-World Clients
             </div>
             <h1>
-              Focused Engineering for <span className="hero-highlight">Students</span> &amp; Growing Businesses.
+              We build reliable software for{' '}
+              <span className="hero-highlight">growing businesses</span> &amp; guide student innovators.
             </h1>
-            <p className="hero-lead">
-              {SITE_CONFIG.teamSummary} Explore the domains we build—if our capabilities match what you need, submit
-              your project request directly via our form.
-            </p>
+            <p className="hero-lead">{SITE_CONFIG.teamSummary}</p>
             <div className="hero-cta-row">
               <a href="#domains" className="btn btn-dark">
-                <Layers size={16} /> Explore Domains
+                <Layers size={16} /> See What We Build
               </a>
               <a
                 href={SITE_CONFIG.googleFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary btn-shimmer"
               >
-                <ClipboardList size={16} /> Open Project Form <ArrowUpRight size={16} />
+                <ClipboardList size={16} /> Tell Us About Your Project <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -148,14 +167,18 @@ export default function App() {
             <div className="org-showcase-head">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                 <span className="pulse-dot" />
-                HOW {SITE_CONFIG.studioName.toUpperCase()} WORKS
+                HOW WE WORK TOGETHER
               </span>
-              <span>CLIENT WORKFLOW</span>
+              <span className="mono">SIMPLE &amp; CLEAR</span>
             </div>
 
             <div className="workflow-steps">
-              {DELIVERY_STEPS.map((step) => (
-                <div key={step.num} className="workflow-step-card">
+              {DELIVERY_STEPS.map((step, i) => (
+                <div
+                  key={step.num}
+                  className="workflow-step-card"
+                  style={{ animationDelay: `${0.18 + i * 0.08}s` }}
+                >
                   <div className="workflow-step-num">STEP {step.num}</div>
                   <strong>{step.title}</strong>
                   <span>{step.detail}</span>
@@ -165,37 +188,37 @@ export default function App() {
 
             <div className="org-pillars">
               <span className="pillar-pill">
-                <CheckCircle2 size={13} color="#0d9488" /> Fixed Scope &amp; Pricing
+                <CheckCircle2 size={13} color="#0d9488" /> Client-First Delivery
               </span>
               <span className="pillar-pill">
-                <CheckCircle2 size={13} color="#0d9488" /> Clean Source &amp; Docs
+                <CheckCircle2 size={13} color="#0d9488" /> Honest Fixed Pricing
               </span>
               <span className="pillar-pill">
-                <CheckCircle2 size={13} color="#0d9488" /> Student &amp; Business Ready
+                <CheckCircle2 size={13} color="#0d9488" /> Student Mentorship Included
               </span>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Section 2: Full-Screen Domains */}
+      {/* Section 2: Domains & Services */}
       <section id="domains" className="section full-screen-section">
         <div className="container">
           <div className="section-head reveal">
             <div>
-              <h2>Domains We Provide</h2>
+              <h2 className="heading-underline">What We Build for You</h2>
               <p className="section-desc">
-                Explore every domain we deliver across web, mobile, business systems, AI, and academic project
-                guidance. Satisfied with what we build? Fill out the Google Form to get started.
+                Whether you need a customer-facing website, business software, an Android app, AI automation, or
+                hands-on academic guidance—here is how we can help.
               </p>
             </div>
             <a
               href={SITE_CONFIG.googleFormUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-primary btn-shimmer"
             >
-              <ClipboardList size={16} /> Open Project Request Form <ArrowUpRight size={16} />
+              <ClipboardList size={16} /> Request a Project <ArrowUpRight size={16} />
             </a>
           </div>
 
@@ -204,15 +227,15 @@ export default function App() {
               <article
                 key={item.id}
                 className={`service-card domain-accent-card reveal ${item.fullWidth ? 'domain-card-wide' : ''}`}
-                style={{ '--domain-accent': item.accent, transitionDelay: `${idx * 45}ms` }}
+                style={{ '--domain-accent': item.accent, transitionDelay: `${idx * 55}ms` }}
               >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
                   <div className="service-top">
-                    <span className="mono" style={{ fontSize: '0.72rem', fontWeight: 700 }}>{item.code}</span>
-                    <span className="badge badge-both">ACTIVE DOMAIN</span>
+                    <span className="domain-tag-pill">{item.tag}</span>
+                    <Compass size={15} className="domain-corner-icon" />
                   </div>
-                  <h3 style={{ fontSize: '1.15rem' }}>{item.domain}</h3>
-                  <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>
+                  <h3 style={{ fontSize: '1.16rem' }}>{item.domain}</h3>
+                  <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.91rem', lineHeight: 1.52 }}>
                     {item.summary}
                   </p>
                 </div>
@@ -222,34 +245,44 @@ export default function App() {
         </div>
       </section>
 
-      {/* Section 3: Full-Screen Projects We Will Build (Clean Scrollable Card Row) */}
+      {/* Section 3: Projects We Will Build */}
       <section id="projects" className="section section-band full-screen-section">
         <div className="container">
           <div className="section-head reveal">
             <div>
-              <h2>Projects We Will Build</h2>
+              <h2 className="heading-underline">Projects in the Works</h2>
               <p className="section-desc">
-                Scroll horizontally to browse our upcoming project blueprints. Demo slots stay empty until each build
-                is completed.
+                A look at the real-world solutions we build for clients and learners. Scroll sideways to explore our
+                upcoming showcases—live demos will appear right here as each build wraps up.
               </p>
             </div>
+            <a
+              href={SITE_CONFIG.googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+            >
+              Have something similar in mind? <ArrowRight size={14} />
+            </a>
           </div>
 
           <div className="projects-rail-viewport">
             <div className="projects-rail-track">
-              {PLANNED_PROJECTS.map((proj) => (
-                <article key={proj.id} className="project-card">
+              {PLANNED_PROJECTS.map((proj, idx) => (
+                <article
+                  key={proj.id}
+                  className="project-card reveal"
+                  style={{ transitionDelay: `${idx * 65}ms` }}
+                >
                   <div>
                     <div className="project-card-head">
-                      <span className="mono" style={{ fontSize: '0.75rem', fontWeight: 700 }}>{proj.code}</span>
-                      <span className="badge badge-enterprise">{proj.purposeTag}</span>
+                      <span className="mono" style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--ink-muted)' }}>
+                        {proj.domain}
+                      </span>
+                      <span className="badge badge-enterprise">{proj.audience}</span>
                     </div>
 
                     <div className="project-card-body">
-                      <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>
-                        <FolderKanban size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                        {proj.domain}
-                      </div>
                       <h3>{proj.title}</h3>
                       <p className="project-tagline">{proj.description}</p>
 
@@ -260,16 +293,19 @@ export default function App() {
                       </div>
 
                       <div className="empty-demo-slot">
-                        <div className="mono" style={{ fontSize: '0.72rem', fontWeight: 700, marginBottom: 4 }}>
-                          PROJECT DEMO
+                        <div className="demo-slot-header">
+                          <Clock3 size={13} className="demo-pulse-icon" />
+                          <span className="mono" style={{ fontSize: '0.72rem', fontWeight: 700 }}>
+                            PROJECT DEMO
+                          </span>
                         </div>
                         {proj.demoUrl ? (
                           <a href={proj.demoUrl} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
-                            Open Live Demo <ArrowUpRight size={14} />
+                            Try Live Demo <ArrowUpRight size={14} />
                           </a>
                         ) : (
-                          <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-soft)' }}>
-                            [ Demo Empty — Will be added after project completion ]
+                          <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', display: 'block' }}>
+                            Demo coming soon — we&apos;ll publish the live preview once this build is complete.
                           </span>
                         )}
                       </div>

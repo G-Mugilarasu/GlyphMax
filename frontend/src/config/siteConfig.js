@@ -1,142 +1,129 @@
 export const SITE_CONFIG = {
   studioName: 'GlyphMax',
-  tagline: 'Software & Project Engineering',
+  tagline: 'Custom Software & Digital Solutions',
   teamSummary:
-    'Freelance engineering studio delivering websites, custom web apps, Android apps, business management systems, AI solutions, and academic project guidance.',
+    'From business websites and billing tools to custom web apps, Android apps, and AI automation—we build dependable software tailored to your business. We also offer structured academic project guidance for students.',
   googleFormUrl: 'https://forms.gle/aa8qMrcv8CLQMygn6',
 };
 
 export const DOMAINS_AND_STACKS = [
   {
     id: 'websites',
-    code: 'DOM-01',
+    tag: 'Business & Brands',
     accent: '#0d9488',
     domain: 'Websites',
     summary:
       'Business sites, portfolios, landing pages and online stores. Fast, mobile-friendly and easy to update.',
-    techStack: ['React', 'Vite', 'HTML5 / CSS3', 'Responsive UI', 'SEO Ready'],
   },
   {
     id: 'web-apps',
-    code: 'DOM-02',
+    tag: 'Custom Software',
     accent: '#1d4ed8',
     domain: 'Web Apps & Software',
     summary:
       'Custom tools for your workflow: dashboards, booking, orders, admin panels and customer portals.',
-    techStack: ['React', 'TypeScript', 'REST APIs', 'Node.js / Spring Boot', 'MySQL'],
   },
   {
     id: 'android-apps',
-    code: 'DOM-03',
+    tag: 'Mobile',
     accent: '#15803d',
     domain: 'Android Apps',
     summary:
       'Mobile apps for shops, schools, services and delivery, built around your needs.',
-    techStack: ['Kotlin / Java', 'React Native', 'Firebase', 'REST APIs', 'SQLite'],
   },
   {
     id: 'billing-inventory',
-    code: 'DOM-04',
+    tag: 'Retail & GST',
     accent: '#b45309',
     domain: 'Billing & Inventory',
     summary:
       'GST-ready invoicing, stock tracking, customer records and sales reports.',
-    techStack: ['React', 'Spring Boot', 'MySQL', 'PDF Invoicing', 'Analytics'],
   },
   {
     id: 'management-systems',
-    code: 'DOM-05',
+    tag: 'Operations',
     accent: '#7c3aed',
     domain: 'Management Systems',
     summary:
       'School, college, clinic, gym and hostel software for attendance, fees, records and reports.',
-    techStack: ['React + Vite', 'Spring Boot', 'MySQL', 'Role Auth', 'Reports'],
   },
   {
     id: 'ai-solutions',
-    code: 'DOM-06',
+    tag: 'Automation & AI',
     accent: '#be123c',
     domain: 'AI Solutions',
     summary:
       'Chatbots, WhatsApp bots, automation and data dashboards that save time and give insight.',
-    techStack: ['Python', 'FastAPI', 'Chatbot / WhatsApp APIs', 'Automation', 'Dashboards'],
   },
   {
     id: 'academic-guidance',
-    code: 'DOM-07',
+    tag: 'Student Mentorship',
     accent: '#0f172a',
     fullWidth: true,
     domain: 'Academic Project Guidance for Students',
     summary:
       'Mini and final-year projects in Web, Android, AI/ML and Data Analytics, with source code, documentation and guidance so students understand and can explain what they submit.',
-    techStack: ['Web', 'Android', 'AI / ML', 'Data Analytics', 'Documentation & Viva Prep'],
   },
 ];
 
 export const PLANNED_PROJECTS = [
   {
     id: 1,
-    code: 'PRJ-01',
     title: 'GST Billing & Multi-Store Inventory Suite',
     domain: 'Billing & Inventory',
-    purposeTag: 'Enterprise',
+    audience: 'For Businesses & Retailers',
     description:
-      'GST-ready invoicing, stock alerts, supplier purchase orders, customer ledgers, and daily sales reporting.',
+      'Clean GST invoicing, live stock alerts, supplier purchase orders, customer ledgers, and daily sales summaries.',
     techStack: ['React', 'Vite', 'Spring Boot', 'MySQL'],
     demoUrl: '',
   },
   {
     id: 2,
-    code: 'PRJ-02',
     title: 'Campus Attendance, Fees & Hostel Portal',
     domain: 'Management Systems',
-    purposeTag: 'Enterprise / Institution',
+    audience: 'For Schools & Colleges',
     description:
-      'Unified school and college portal covering student attendance, fee receipts, hostel rooms, and term reports.',
+      'All-in-one institution software handling daily attendance, fee receipts, hostel room allocation, and term reports.',
     techStack: ['React', 'Spring Boot', 'MySQL'],
     demoUrl: '',
   },
   {
     id: 3,
-    code: 'PRJ-03',
     title: 'Local Store & Delivery Android Companion',
     domain: 'Android Apps',
-    purposeTag: 'Business',
+    audience: 'For Shops & Delivery Teams',
     description:
-      'Mobile ordering, live delivery status updates, shop catalog management, and push notifications.',
+      'Smooth mobile ordering, live delivery tracking, catalog updates, and instant customer notifications.',
     techStack: ['Kotlin', 'Firebase', 'REST APIs'],
     demoUrl: '',
   },
   {
     id: 4,
-    code: 'PRJ-04',
-    title: 'WhatsApp Automation & Support AI Bot',
+    title: 'WhatsApp Automation & Support Assistant',
     domain: 'AI Solutions',
-    purposeTag: 'Enterprise',
+    audience: 'For Growing Teams',
     description:
-      'Automated customer FAQ replies, appointment booking via WhatsApp, and live inquiry analytics dashboard.',
+      'Automated customer replies, appointment booking right inside WhatsApp, and a clear inquiry analytics dashboard.',
     techStack: ['Python', 'FastAPI', 'React', 'Bot APIs'],
     demoUrl: '',
   },
   {
     id: 5,
-    code: 'PRJ-05',
     title: 'Clinic Booking & Digital Record Desk',
     domain: 'Web Apps & Software',
-    purposeTag: 'Business',
+    audience: 'For Clinics & Healthcare',
     description:
-      'Outpatient appointment scheduling, patient visit history, digital prescriptions, and billing summary.',
+      'Hassle-free patient appointment scheduling, visit history, digital prescriptions, and daily billing overview.',
     techStack: ['React', 'Vite', 'MySQL'],
     demoUrl: '',
   },
   {
     id: 6,
-    code: 'PRJ-06',
-    title: 'Final-Year AI/ML & Web Capstone Blueprint',
+    title: 'Guided AI/ML & Full-Stack Student Capstone',
     domain: 'Academic Project Guidance for Students',
-    purposeTag: 'Student',
+    audience: 'Student Guidance',
     description:
-      'Complete academic build with clean code, architecture diagrams, documentation, and guided viva walkthroughs.',
+      'Hands-on project mentorship with clean source code, architecture walkthroughs, documentation, and viva preparation.',
     techStack: ['React', 'Python / Java', 'AI / ML', 'MySQL'],
     demoUrl: '',
   },
